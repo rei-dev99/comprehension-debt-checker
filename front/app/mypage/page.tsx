@@ -1,6 +1,10 @@
 import Link from "next/link";
 import Logout from "@/components/atoms/Logout";
 import type { Result } from "@/types/result";
+import {
+	primaryButtonClassName,
+	secondaryButtonClassName,
+} from "../lib/buttonStyles";
 import { getDependencyLevel } from "../lib/dependencyLevel";
 import { requireAuth } from "../lib/requireAuth";
 import fetchResults from "../lib/results";
@@ -50,9 +54,11 @@ export default async function Mypage() {
 
 	return (
 		<div className="flex flex-col flex-1 items-center justify-center bg-zinc-50">
-			<main className="flex flex-1 w-full max-w-3xl flex-col py-32 px-16 bg-white">
-				<h2 className="text-3xl font-bold mb-6 border-b-2 pb-4">マイページ</h2>
-				<p className="mt-2 text-slate-600">
+			<main className="flex flex-1 w-full max-w-3xl flex-col bg-white px-6 py-16 sm:px-16 sm:py-24">
+				<h2 className="mb-6 border-b border-zinc-200 pb-4 text-3xl font-bold">
+					マイページ
+				</h2>
+				<p className="mt-2 break-all text-slate-600">
 					こんにちは、{session.user?.email}さん
 				</p>
 
@@ -120,21 +126,21 @@ export default async function Mypage() {
 					</div>
 				)}
 
-				<div className="mt-6 flex flex-col md:flex-row gap-4">
-					<Link
-						href="/question"
-						className="rounded-2xl bg-sky-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-600"
-					>
+				<div className="mt-8 flex flex-col gap-3 sm:flex-row">
+					<Link href="/question" className={primaryButtonClassName}>
 						診断を始める
+						<span
+							aria-hidden="true"
+							className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
+						>
+							→
+						</span>
 					</Link>
-					<Link
-						href="/results"
-						className="rounded-2xl bg-orange-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600"
-					>
+					<Link href="/results" className={secondaryButtonClassName}>
 						診断結果を見る
 					</Link>
 				</div>
-				<div className="mt-10">
+				<div className="mt-12 border-t border-zinc-200 pt-6">
 					<Logout />
 				</div>
 			</main>

@@ -16,6 +16,10 @@ import { requireAuth } from "@/app/lib/requireAuth";
 import ConvertDate from "@/components/atoms/ConvertDate";
 import AiAdviceCard from "@/components/features/AiAdviceCard";
 import { Result } from "@/types/result";
+import {
+	primaryButtonClassName,
+	secondaryButtonClassName,
+} from "../../lib/buttonStyles";
 import fetchResult from "../../lib/result";
 
 export default function ResultDetail() {
@@ -137,17 +141,17 @@ export default function ResultDetail() {
 				</div>
 			)}
 
-			<div className="mt-6 flex justify-center flex-col md:flex-row gap-4">
-				<Link
-					href="/question"
-					className="rounded-2xl bg-sky-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-600"
-				>
+			<div className="mt-8 flex flex-col justify-center gap-3 md:flex-row">
+				<Link href="/question" className={primaryButtonClassName}>
 					もう一度診断する
+					<span
+						aria-hidden="true"
+						className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
+					>
+						→
+					</span>
 				</Link>
-				<Link
-					href="/results"
-					className="rounded-2xl bg-orange-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600"
-				>
+				<Link href="/results" className={secondaryButtonClassName}>
 					診断一覧へ
 				</Link>
 			</div>
