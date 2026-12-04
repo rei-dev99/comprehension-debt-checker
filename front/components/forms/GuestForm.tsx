@@ -1,12 +1,10 @@
 import handleGuestLogin from "@/actions/handleGuestLogin";
 
-export function GuestForm() {
+/** 置く場所の背景色に合わせて、ボタンの見た目は呼び出し側から渡す */
+export function GuestForm({ className }: { className: string }) {
 	return (
-		<form action={handleGuestLogin}>
-			<button
-				type="submit"
-				className="rounded-2xl bg-orange-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 mt-6"
-			>
+		<form action={handleGuestLogin} className="flex">
+			<button type="submit" className={`w-full cursor-pointer ${className}`}>
 				ゲストで試す
 			</button>
 		</form>

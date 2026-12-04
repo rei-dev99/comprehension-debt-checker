@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { auth } from "@/auth";
 import GuestForm from "@/components/forms/GuestForm";
+import {
+	primaryButtonClassName,
+	primaryOnBrandButtonClassName,
+	secondaryOnDarkButtonClassName,
+} from "./lib/buttonStyles";
 
 const painPoints = [
 	"エラーが出たら、そのままAIに貼り付けて解決している",
@@ -97,23 +102,23 @@ export default async function Home() {
 				<p className="mt-6 max-w-xl text-center leading-7 text-slate-300">
 					理解負債チェッカーは、20問の質問であなたの技術理解度とAI依存度を可視化する診断アプリです。
 				</p>
-				<div className="mt-8 flex flex-col items-center gap-2">
+				<div className="mt-8 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:w-auto sm:flex-row">
 					{session ? (
-						<Link
-							href={"/mypage"}
-							className="rounded-2xl bg-sky-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-600"
-						>
+						<Link href={"/mypage"} className={primaryButtonClassName}>
 							マイページへ行く
 						</Link>
 					) : (
 						<>
-							<Link
-								href={"/login"}
-								className="rounded-2xl bg-sky-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-600"
-							>
+							<Link href={"/login"} className={primaryButtonClassName}>
 								診断してみる
+								<span
+									aria-hidden="true"
+									className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
+								>
+									→
+								</span>
 							</Link>
-							<GuestForm />
+							<GuestForm className={secondaryOnDarkButtonClassName} />
 						</>
 					)}
 				</div>
@@ -178,23 +183,23 @@ export default async function Home() {
 				<p className="mb-8 max-w-xl text-center text-sky-100">
 					所要時間は約5分。今の理解度を知ることが、次の学習の一歩になります。
 				</p>
-				<div className="flex flex-col items-center gap-2">
+				<div className="flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:w-auto sm:flex-row">
 					{session ? (
-						<Link
-							href={"/mypage"}
-							className="rounded-2xl bg-white px-8 py-3 text-sm font-semibold text-sky-600 shadow-sm transition hover:bg-sky-50"
-						>
+						<Link href={"/mypage"} className={primaryOnBrandButtonClassName}>
 							マイページへ行く
 						</Link>
 					) : (
 						<>
-							<Link
-								href={"/login"}
-								className="rounded-2xl bg-white px-8 py-3 text-sm font-semibold text-sky-600 shadow-sm transition hover:bg-sky-50"
-							>
+							<Link href={"/login"} className={primaryOnBrandButtonClassName}>
 								診断してみる
+								<span
+									aria-hidden="true"
+									className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
+								>
+									→
+								</span>
 							</Link>
-							<GuestForm />
+							<GuestForm className={secondaryOnDarkButtonClassName} />
 						</>
 					)}
 				</div>
