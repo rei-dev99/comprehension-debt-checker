@@ -13,7 +13,7 @@ export default function Logout() {
 		>
 			<button
 				type="submit"
-				className="text-black font-bold cursor-pointer border px-3 py-2 rounded-md hover:opacity-70 transition"
+				className="cursor-pointer text-sm font-medium text-zinc-500 underline-offset-4 transition hover:text-zinc-800 hover:underline"
 			>
 				ログアウト
 			</button>
