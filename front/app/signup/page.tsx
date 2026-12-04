@@ -10,7 +10,7 @@ export default async function SignupPage() {
 		<div className="py-12 flex justify-center h-screen">
 			<div className="w-full max-w-lg bg-white shadow-md rounded px-8 py-8">
 				<SignupForm />
-				<div className="flex justify-center mt-6">
+				<div className="mt-6">
 					<Login />
 				</div>
 				<div className="flex justify-center mt-10">
