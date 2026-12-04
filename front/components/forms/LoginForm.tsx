@@ -3,6 +3,7 @@
 import { useState } from "react";
 import z from "zod";
 import { handleLogin } from "@/actions/handleLogin";
+import { primaryButtonClassName } from "@/app/lib/buttonStyles";
 import { credentialSchema } from "@/app/lib/zod";
 
 export function LoginForm() {
@@ -41,7 +42,7 @@ export function LoginForm() {
 	};
 
 	return (
-		<form className="border-b border-dashed pb-6" action={handleSubmit}>
+		<form className="border-b border-zinc-200 pb-6" action={handleSubmit}>
 			<div className="mb-4">
 				<label className="block text-gray-700 text-sm font-bold mb-2">
 					メールアドレス
@@ -91,9 +92,9 @@ export function LoginForm() {
 					</p>
 				)}
 			</div>
-			<div className="flex justify-center">
+			<div className="flex">
 				<button
-					className="cursor-pointer bg-blue-500 hover:bg-blue-700 transition text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+					className={`w-full cursor-pointer ${primaryButtonClassName}`}
 					type="submit"
 				>
 					ログインする

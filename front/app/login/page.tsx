@@ -12,10 +12,8 @@ export default async function LoginPage() {
 		<div className="py-12 flex justify-center h-screen">
 			<div className="w-full max-w-lg bg-white shadow-md rounded px-8 py-8">
 				<LoginForm />
-				<div className="mt-6 flex justify-center">
+				<div className="mt-6 flex flex-col gap-3">
 					<GuestForm className={secondaryButtonClassName} />
-				</div>
-				<div className="flex justify-center mt-6">
 					<Login />
 				</div>
 				<div className="flex justify-center mt-10">
